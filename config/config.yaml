@@ -1,0 +1,130 @@
+# CloudFlow Analytics — Synthetic SaaS Generator Configuration
+
+company:
+  name: "CloudFlow Analytics"
+  industry: "B2B SaaS Revenue Intelligence"
+
+simulation:
+  seed: 42
+  customer_count: 10000
+  start_date: "2024-01-01"
+  end_date: "2025-12-31"
+  months: 24
+
+plans:
+  - plan_id: "PLN-001"
+    plan_name: "Starter"
+    monthly_price: 29.00
+    annual_price: 290.00
+    billing_cycle: "Monthly"
+    plan_category: "Entry"
+    max_seats: 5
+  - plan_id: "PLN-002"
+    plan_name: "Professional"
+    monthly_price: 99.00
+    annual_price: 990.00
+    billing_cycle: "Monthly"
+    plan_category: "Standard"
+    max_seats: 20
+  - plan_id: "PLN-003"
+    plan_name: "Business"
+    monthly_price: 249.00
+    annual_price: 2490.00
+    billing_cycle: "Monthly"
+    plan_category: "Advanced"
+    max_seats: 50
+  - plan_id: "PLN-004"
+    plan_name: "Enterprise"
+    monthly_price: 799.00
+    annual_price: 7990.00
+    billing_cycle: "Monthly"
+    plan_category: "Enterprise"
+    max_seats: -1
+
+segments:
+  SMB:
+    weight: 0.60
+    allowed_plans: ["PLN-001", "PLN-002"]
+    churn_base_rate: 0.04
+    expansion_base_rate: 0.02
+  Mid-Market:
+    weight: 0.30
+    allowed_plans: ["PLN-002", "PLN-003"]
+    churn_base_rate: 0.02
+    expansion_base_rate: 0.04
+  Enterprise:
+    weight: 0.10
+    allowed_plans: ["PLN-003", "PLN-004"]
+    churn_base_rate: 0.008
+    expansion_base_rate: 0.06
+
+regions:
+  North America:
+    weight: 0.40
+    countries: ["United States", "Canada"]
+  Europe:
+    weight: 0.30
+    countries: ["United Kingdom", "Germany", "France", "Netherlands"]
+  APAC:
+    weight: 0.15
+    countries: ["Australia", "Japan", "Singapore", "India"]
+  LATAM:
+    weight: 0.10
+    countries: ["Brazil", "Mexico"]
+  MEA:
+    weight: 0.05
+    countries: ["United Arab Emirates", "South Africa"]
+
+industries:
+  Technology: 0.25
+  Finance: 0.20
+  Healthcare: 0.15
+  Retail: 0.12
+  Manufacturing: 0.10
+  Education: 0.08
+  Logistics: 0.05
+  Professional Services: 0.05
+
+acquisition_channels:
+  Organic: 0.25
+  Paid Search: 0.20
+  Referral: 0.15
+  Partner: 0.10
+  Outbound Sales: 0.15
+  Events: 0.10
+  Social Media: 0.05
+
+behavior_profiles:
+  Stable:
+    weight: 0.35
+    churn_modifier: 0.2
+    upgrade_modifier: 0.3
+  Growth:
+    weight: 0.25
+    churn_modifier: 0.5
+    upgrade_modifier: 1.5
+  High Growth:
+    weight: 0.10
+    churn_modifier: 0.1
+    upgrade_modifier: 2.5
+  At Risk:
+    weight: 0.12
+    churn_modifier: 2.5
+    upgrade_modifier: 0.1
+  Churn Prone:
+    weight: 0.10
+    churn_modifier: 3.5
+    upgrade_modifier: 0.05
+  High Value:
+    weight: 0.08
+    churn_modifier: 0.1
+    upgrade_modifier: 1.2
+
+seasonality:
+  q1_signup_boost: 0.15
+  summer_slowdown_contraction: 0.10
+  q4_enterprise_expansion_boost: 0.25
+
+anomaly_settings:
+  inject_anomalies: true
+  anomaly_count: 10
